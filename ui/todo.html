@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>To-do list · Crawler</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+.card { padding-top: 30px; }
+.card::before { content: ""; position: absolute; left: 50%; top: -14px; width: 96px; height: 24px; margin-left: -48px; background: #ff8fc0; box-shadow: inset 0 -4px #d9609a, 0 -4px var(--ink), 0 4px var(--ink), 4px 0 var(--ink), -4px 0 var(--ink); }
+ul { margin-top: 8px; }
+li { list-style: none; display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 4px dotted var(--line); }
+li [data-pix] { transition: opacity .3s, filter .3s; }
+li:has(:checked) [data-pix] { filter: grayscale(1); opacity: .4; }
+label { flex: 1; font-size: 18px; font-weight: 500; cursor: pointer; }
+input { appearance: none; flex: none; width: 24px; height: 24px; margin: 4px; background: #fff; cursor: pointer; box-shadow: 0 -4px var(--ink), 0 4px var(--ink), 4px 0 var(--ink), -4px 0 var(--ink); }
+input:checked { background: var(--leaf) conic-gradient(#fff 0 0) 2px 12px / 6px 6px no-repeat; background-image: linear-gradient(#fff, #fff), linear-gradient(#fff, #fff), linear-gradient(#fff, #fff), linear-gradient(#fff, #fff); background-size: 4px 4px; background-repeat: no-repeat; background-position: 4px 12px, 8px 16px, 12px 12px, 16px 8px; }
+input:focus-visible { outline-color: var(--leaf); }
+.foot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+</style>
+</head>
+<body data-scene="spring">
+<main class="card">
+  <h1>Garden list</h1>
+  <ul>
+    <li><input type="checkbox" id="a"><label for="a"><span>Water the tomatoes</span></label><i data-pix="tomato"></i></li>
+    <li><input type="checkbox" id="b"><label for="b"><span>Pick the ripe lemons</span></label><i data-pix="lemon"></i></li>
+    <li><input type="checkbox" id="c"><label for="c"><span>Fix the garden gate</span></label><i data-pix="gate"></i></li>
+  </ul>
+  <div class="foot"><span class="soft" id="left" role="status">3 left</span><button class="plain" id="reset">Reset</button></div>
+</main>
+<script src="../crawler.js"></script>
+<script src="scenery.js"></script>
+<script src="kit.js"></script>
+<script>
+// Ticking a task feeds it to a ladybug. Unticking grows it back.
+const boxes = [...document.querySelectorAll('input')];
+const text = box => box.parentElement.querySelector('span');
+const count = () => { $('#left').textContent = boxes.filter(b => !b.checked).length + ' left'; };
+boxes.forEach(box => box.addEventListener('change', () => {
+  count();
+  if (box.checked) crawler.eat(text(box), { bug: 'ladybug', count: 2, duration: 1.8 });
+  else crawler.restore(text(box));
+}));
+$('#reset').onclick = () => { boxes.forEach(b => { if (b.checked) { b.checked = false; crawler.restore(text(b)); } }); count(); };
+auto(() => boxes[1].click());
+</script>
+</body>
+</html>

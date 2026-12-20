@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read once · Crawler</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+h1 { text-align: center; margin-bottom: 12px; }
+#secret { font-size: 18px; line-height: 1.6; min-height: 160px; padding: 8px 12px; background: repeating-linear-gradient(#0000 0 28px, #bfe3ff 28px 29px) 0 6px; }
+.seal { display: grid; place-items: center; align-content: center; gap: 6px; min-height: 160px; font-weight: 500; }
+.seal [data-pix] { width: 112px; height: 112px; margin: -10px 0; animation: bob 1.6s steps(4) infinite alternate; }
+button { display: block; width: calc(100% - 8px); margin-top: 16px; }
+@keyframes bob { to { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .seal [data-pix] { animation: none; } }
+</style>
+</head>
+<body data-scene="noon">
+<main class="card">
+  <h1>A note for you</h1>
+  <div class="seal" id="seal"><i data-pix="letter"></i><span>Sealed. You can read it once.</span></div>
+  <p id="secret" hidden>The spare key is under the third flower pot. Feed the cat before eight and don't believe her if she says she has eaten.</p>
+  <button id="open">Open the note</button>
+</main>
+<script src="../crawler.js"></script>
+<script src="scenery.js"></script>
+<script src="kit.js"></script>
+<script>
+// Time to read comes first, then the colony arrives.
+$('#open').onclick = async e => {
+  const b = e.currentTarget, s = $('#secret'), quick = !e.isTrusted;
+  if (b.dataset.done) { crawler.clear(s); s.hidden = true; $('#seal').hidden = false; b.textContent = 'Open the note'; delete b.dataset.done; return; }
+  b.disabled = true; b.textContent = 'Read quickly'; $('#seal').hidden = true; s.hidden = false;
+  await pause(quick ? 1800 : 5000);
+  await crawler.eat(s, { bug: 'ants', count: 22, duration: 7, size: 1 });
+  b.textContent = 'Seal a new one'; b.dataset.done = 1; b.disabled = false;
+};
+auto(() => $('#open').click());
+</script>
+</body>
+</html>

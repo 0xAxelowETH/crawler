@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crawler: pixel insects that eat your text</title>
+<meta name="description" content="Six pixel insects that eat real text on a web page, and twelve interface examples that use them. One file, no dependencies.">
+<meta name="theme-color" content="#74cdf6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23ff3b30' d='M1 2h6v5H1z'/%3E%3Cpath fill='%231b1420' d='M2 1h4v2H2zM2 4h1v1H2zM5 4h1v1H5zM3 6h1v1H3z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="ui/kit.css">
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<header>
+  <div class="sky">
+    <canvas class="land" data-scene="spring" aria-hidden="true"></canvas>
+    <p class="lead">Pixel insects that eat the text on your page.</p>
+    <h1 id="word">Crawler</h1>
+    <canvas class="turf" data-scene="spring" data-front aria-hidden="true"></canvas>
+  </div>
+  <div class="soil top">
+    <p class="tip">Pick an insect. It brings its own weather. Click one on the big word to squash it.</p>
+    <div class="bugs" role="group" aria-label="Choose an insect"></div>
+  </div>
+</header>
+<main class="soil">
+  <h2>The nest: twelve places to use them</h2>
+  <ul class="grid">
+    <li class="wide"><iframe src="ui/game.html" title="Save the sentence" loading="lazy"></iframe>
+      <div><h3><a href="ui/game.html">Save the sentence</a></h3><p>A small game: squash the bugs before the text is gone</p></div></li>
+    <li><iframe src="ui/loader.html" title="Loader" loading="lazy"></iframe>
+      <div><h3><a href="ui/loader.html">Loader</a></h3><p>Eats as much of the word as has loaded</p></div></li>
+    <li><iframe src="ui/404.html" title="Page not found" loading="lazy"></iframe>
+      <div><h3><a href="ui/404.html">Page not found</a></h3><p>Ants carry the number away, piece by piece</p></div></li>
+    <li><iframe src="ui/todo.html#auto" title="To-do list" loading="lazy"></iframe>
+      <div><h3><a href="ui/todo.html">To-do list</a></h3><p>Ticked tasks get eaten, unticked ones grow back</p></div></li>
+    <li><iframe src="ui/delete.html#auto" title="Hold to delete" loading="lazy"></iframe>
+      <div><h3><a href="ui/delete.html">Hold to delete</a></h3><p>The beetle eats while you hold the button</p></div></li>
+    <li><iframe src="ui/price.html#auto" title="Discount" loading="lazy"></iframe>
+      <div><h3><a href="ui/price.html">Discount</a></h3><p>The old price goes, the new one pops up</p></div></li>
+    <li><iframe src="ui/countdown.html" title="Countdown" loading="lazy"></iframe>
+      <div><h3><a href="ui/countdown.html">Countdown</a></h3><p>A different bug for every number</p></div></li>
+    <li><iframe src="ui/password.html#auto" title="Password field" loading="lazy"></iframe>
+      <div><h3><a href="ui/password.html">Password field</a></h3><p>Moths hide what you typed</p></div></li>
+    <li><iframe src="ui/toast.html#auto" title="Notifications" loading="lazy"></iframe>
+      <div><h3><a href="ui/toast.html">Notifications</a></h3><p>Ants are the timer, and wait while you point</p></div></li>
+    <li><iframe src="ui/unsend.html#auto" title="Unsend a message" loading="lazy"></iframe>
+      <div><h3><a href="ui/unsend.html">Unsend a message</a></h3><p>Takes back what you said</p></div></li>
+    <li><iframe src="ui/note.html#auto" title="Read once" loading="lazy"></iframe>
+      <div><h3><a href="ui/note.html">Read once</a></h3><p>A note that disappears after reading</p></div></li>
+    <li class="wide"><iframe src="ui/editor.html#auto" title="Code editor" loading="lazy"></iframe>
+      <div><h3><a href="ui/editor.html">Code editor</a></h3><p>Add a real bug, then fix it</p></div></li>
+  </ul>
+  <section class="use">
+    <div>
+      <h2>Feed them your own text</h2>
+      <p>Copy <code>crawler.js</code> into your project and name an element. Any font, size and colour works.</p>
+      <p>The words stay in the page for screen readers and search. With reduced motion turned on, the text simply disappears and comes back.</p>
+      <a class="btn" href="https://github.com/0xAxelowETH/crawler">Get it on GitHub</a>
+    </div>
+    <pre tabindex="0"><code>&lt;script src="crawler.js"&gt;&lt;/script&gt;
+&lt;script type="module"&gt;
+  const title = document.querySelector('h1');
+
+  // eat it all
+  await crawler.eat(title, { bug: 'ants' });
+
+  // grow it back
+  await crawler.restore(title);
+
+  // or eat as much as has loaded
+  crawler.meal(title, { bug: 'caterpillar' }).to(0.4);
+&lt;/script&gt;</code></pre>
+  </section>
+</main>
+<script src="crawler.js"></script>
+<script src="ui/scenery.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

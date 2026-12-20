@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save the sentence · Crawler</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+body { padding-bottom: 60px; }
+main { width: min(100%, 600px); }
+.top { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding: 8px 8px 8px 12px; font: 400 25px/1.2 var(--pixel); font-variant-numeric: tabular-nums; }
+.top [data-pix] { width: 28px; height: 28px; }
+.life { flex: 1; height: 20px; background: #f3c9cf; min-width: 40px; }
+.life i { display: block; height: 100%; width: 100%; background: var(--red); box-shadow: inset 0 5px #ff7a66; }
+#left { min-width: 3.2em; }
+#text { font-size: clamp(27px, 7.4vw, 44px); font-weight: 900; line-height: 1.22; letter-spacing: -.01em; color: #0e3320; user-select: none; -webkit-user-select: none; touch-action: manipulation; cursor: crosshair; }
+</style>
+</head>
+<body data-scene="spring">
+<main>
+  <div class="top frame"><i data-pix="heart"></i><div class="life" aria-hidden="true"><i id="life"></i></div><span id="left">100%</span><span id="score" role="status">0 hit</span><button id="start">Play</button></div>
+  <h1 id="text">Squash the bugs before they finish this sentence. Click or tap them.</h1>
+</main>
+<script src="../crawler.js"></script>
+<script src="scenery.js"></script>
+<script src="kit.js"></script>
+<script>
+// One meal, guests added by hand. New bugs arrive faster and faster.
+const KINDS = ['ladybug', 'hopper', 'moth', 'beetle', 'ladybug'];
+const life = p => { $('#left').textContent = Math.round(p) + '%'; $('#life').style.width = p + '%'; };
+let playing = false;
+$('#start').onclick = async () => {
+  if (playing) return;
+  const el = $('#text'); let score = 0;
+  playing = true; $('#start').disabled = true; $('#score').textContent = '0 hit';
+  crawler.clear(el);
+  const meal = crawler.meal(el, {
+    bug: 'ladybug', bugs: false, respawn: false, duration: 30, count: 3, squash: true,
+    onsquash: () => { $('#score').textContent = ++score + ' hit'; },
+  });
+  let over = false;
+  meal.to(1).then(() => { over = true; });
+  await meal.ready;
+  for (let t = 0; !over; t++) {
+    if (meal.bugs.length < 9) meal.spawn(KINDS[Math.random() * KINDS.length | 0], t % 3, 3);
+    for (let i = 0; i < 10 && !over; i++) {
+      await pause(Math.max(45, 170 - t * 5));
+      meal.since = 0;                                      // bugs never hurry here; their number grows instead
+      life(100 - 100 * meal.eaten / (meal.cells.length || 1));
+    }
+  }
+  life(0);
+  await pause(1500); await crawler.restore(el); life(100);
+  $('#start').textContent = 'Play again'; $('#start').disabled = false; playing = false;
+};
+</script>
+</body>
+</html>

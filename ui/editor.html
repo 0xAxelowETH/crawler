@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code editor · Crawler</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+main { width: min(100% - 8px, 460px); }
+main.frame { background: #11132e; color: #dfe6ff; }
+.bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #2a2f63; font: 400 24px/1.2 var(--pixel); }
+.bar::before { content: ""; width: 12px; height: 12px; margin-right: 34px; background: #ee3340; box-shadow: 18px 0 #ffc42b, 36px 0 #3fb34b; }
+pre { margin: 0; padding: 18px; font: 500 16px/1.9 ui-monospace, Consolas, monospace; overflow-x: auto; counter-reset: n; }
+pre div { width: max-content; }
+.k { color: #ff9dc0; } .s { color: #ffd23f; } .f { color: #8fe0ff; }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; background: #1b1f47; }
+.foot button { flex: none; }
+.bad { color: #ff9a8f; }
+</style>
+</head>
+<body data-scene="night">
+<main class="frame">
+  <div class="bar">garden.js</div>
+  <pre tabindex="0"><div><span class="k">const</span> seeds = <span class="s">12</span>;</div><div id="line"><span class="f">water</span>(seeds, <span class="s">'daily'</span>);</div><div><span class="k">export default</span> seeds;</div></pre>
+  <div class="foot"><span id="state" role="status">3 tests passed</span><button id="fix">Add a bug</button></div>
+</main>
+<script src="../crawler.js"></script>
+<script src="scenery.js"></script>
+<script src="kit.js"></script>
+<script>
+const line = $('#line'), state = $('#state'), fix = $('#fix');
+let broken = false;
+fix.onclick = async () => {
+  fix.disabled = true; broken = !broken;
+  if (broken) { await crawler.eat(line, { bug: 'beetle', duration: 2.4, size: 1 }); state.textContent = '1 test failed: nothing was watered'; }
+  else { await crawler.restore(line); state.textContent = '3 tests passed'; }
+  state.classList.toggle('bad', broken); fix.textContent = broken ? 'Fix the bug' : 'Add a bug'; fix.disabled = false;
+};
+auto(() => fix.click());
+</script>
+</body>
+</html>

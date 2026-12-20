@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countdown · Crawler</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+main { text-align: center; color: #fff2c4; }
+#n { display: block; font-size: 190px; font-weight: 900; line-height: 1; min-width: 300px; min-height: 190px; }
+p { font: 400 30px/1.3 var(--pixel); margin-top: 4px; }
+button { margin-top: 16px; background: #ffc42b; color: var(--ink); }
+</style>
+</head>
+<body data-scene="night">
+<main>
+  <span id="n">5</span>
+  <p id="note">Until sunrise</p>
+  <button id="again">Start over</button>
+</main>
+<script src="../crawler.js"></script>
+<script src="scenery.js"></script>
+<script src="kit.js"></script>
+<script>
+// Each number is a meal, and the night turns into day. `run` stops the old countdown when a new one starts.
+const BUGS = ['hopper', 'ladybug', 'beetle', 'moth', 'caterpillar'];
+const SKY = ['night', 'night', 'dusk', 'sunset', 'noon'];
+const SHADE = { night: '#fff2c4', dusk: '#13114a', sunset: '#3d0f22', noon: '#3a1120' };
+let run = 0;
+async function count() {
+  const me = ++run, n = $('#n');
+  $('#note').textContent = 'Until sunrise';
+  for (let i = 5; i > 0; i--) {
+    crawler.clear(n); n.textContent = i; $('.land').scene.set(SKY[5 - i]); $('main').style.color = SHADE[SKY[5 - i]]; await pause(350);
+    if (me !== run) return;
+    await crawler.eat(n, { bug: BUGS[5 - i], duration: 1.5 }); await pause(250);
+    if (me !== run) return;
+  }
+  crawler.clear(n); n.textContent = 'Go'; $('.land').scene.set('spring'); $('main').style.color = '#0e3320'; $('#note').textContent = 'The sun is up';
+}
+$('#again').onclick = count;
+count();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notifications · Crawler</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+main { width: min(100% - 8px, 372px); min-height: 300px; display: flex; flex-direction: column; gap: 14px; justify-content: flex-end; }
+#list { display: flex; flex-direction: column; gap: 16px; }
+.toast { display: flex; align-items: center; gap: 12px; padding: 8px 14px; font-size: 17px; font-weight: 500; transition: opacity .25s, transform .25s; animation: in .3s cubic-bezier(.2, 1.4, .4, 1); }
+.toast.out { opacity: 0; transform: translateX(40px); }
+main .soft { background: var(--ink); color: #ffeab0; padding: 6px 12px; font-size: 15px; }
+@keyframes in { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+</style>
+</head>
+<body data-scene="sunset">
+<main>
+  <div id="list" role="status"></div>
+  <button id="add">Send a notification</button>
+  <p class="soft">The ants are the timer. Point at a message to make them wait.</p>
+</main>
+<script src="../crawler.js"></script>
+<script src="scenery.js"></script>
+<script src="kit.js"></script>
+<script>
+const NEWS = [['parcel', 'Your parcel is on its way'], ['photo', 'Mia shared a photo'], ['disk', 'Backup finished'], ['rain', 'Rain expected at five']];
+let n = 0;
+$('#add').onclick = async () => {
+  if ($('#list').children.length > 2) return;
+  const box = Object.assign(document.createElement('div'), { className: 'toast frame' });
+  const text = Object.assign(document.createElement('span'), { textContent: NEWS[n % 4][1] });
+  const icon = document.createElement('i'); icon.dataset.pix = NEWS[n++ % 4][0]; scenery.pix(icon);
+  box.append(icon, text); $('#list').append(box);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  await pause(still ? 5000 : 1200);
+  const meal = crawler.meal(text, { bug: 'ants', count: 8, duration: 4, pad: 18 });
+  box.onpointerenter = () => { meal.paused = true; };
+  box.onpointerleave = () => { meal.paused = false; };
+  meal.paused = box.matches(':hover');
+  await meal.to(1); await pause(500);
+  box.classList.add('out'); await pause(260); box.remove();
+};
+auto(async () => { $('#add').click(); await pause(1400); $('#add').click(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unsend a message · Crawler</title>
+<link rel="stylesheet" href="kit.css">
+<style>
+main { width: min(100% - 8px, 384px); display: flex; flex-direction: column; gap: 18px; }
+.line { display: flex; align-items: flex-end; gap: 14px; }
+.line.mine { flex-direction: row-reverse; }
+.face { flex: none; width: 56px; height: 56px; overflow: hidden; background: #ffe472; margin: 4px; }
+.mine .face { background: #c1bfff; }
+.face canvas { display: block; width: 78px; height: 78px; margin: -11px; image-rendering: pixelated; }
+.msg { padding: 12px 16px; font-size: 17px; }
+.mine .msg { background: #3056ff; color: #fff; }
+.mine .msg.gone { background: #e1d1ff; color: var(--soft); }
+.row { display: flex; justify-content: flex-end; }
+</style>
+</head>
+<body data-scene="dusk">
+<main>
+  <div class="line"><span class="face frame" data-face="ladybug"></span><p class="msg frame">Are you free on Saturday?</p></div>
+  <div class="line mine"><span class="face frame" data-face="caterpillar"></span><p class="msg frame" id="bubble"><span id="text">I already ate your half of the cake</span></p></div>
+  <div class="row"><button class="plain" id="undo">Unsend</button></div>
+</main>
+<script src="../crawler.js"></script>
+<script src="scenery.js"></script>
+<script src="kit.js"></script>
+<script>
+document.querySelectorAll('[data-face]').forEach(f => f.append(crawler.portrait(f.dataset.face, 2)));
+const text = $('#text'), LINE = text.textContent;
+$('#undo').onclick = async e => {
+  const b = e.currentTarget;
+  b.disabled = true;
+  if (text.textContent === LINE) {
+    await crawler.eat(text, { bug: 'caterpillar', duration: 2.6, size: 1 });
+    await pause(700); crawler.clear(text);
+    text.textContent = 'Message unsent'; $('#bubble').classList.add('gone'); b.textContent = 'Send it again';
+  } else {
+    text.textContent = LINE; $('#bubble').classList.remove('gone'); b.textContent = 'Unsend';
+  }
+  b.disabled = false;
+};
+auto(() => $('#undo').click());
+</script>
+</body>
+</html>
