@@ -1,6 +1,6 @@
 # Crawler
 
-![A pixel caterpillar eats the word Crawler, letter by letter, then turns into a butterfly](docs/crawler.png)
+![A pixel caterpillar eats the word Crawler, letter by letter, then turns into a butterfly](docs/crawler.gif)
 
 Pixel insects that eat the text on your page. They bite holes in the real letters, in any font, size or colour, and the text can grow back. One file, no dependencies.
 
@@ -35,7 +35,7 @@ Copy [`crawler.js`](crawler.js) into your project.
 
 ## UI examples
 
-![Twelve interface examples, each with insects eating part of the text](docs/ui.png)
+![Twelve interface examples, each with insects eating part of the text](docs/ui.gif)
 
 Each example is one HTML file in [`ui/`](ui). Copy it together with `kit.css`, `kit.js`, `scenery.js` and `crawler.js`. `scenery.js` draws the moving pixel landscapes and the small pictures; its first comment shows how to use it on its own.
 
